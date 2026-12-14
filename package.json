@@ -1,11 +1,10 @@
-
 {
   "name": "shoppepay-merchant-system",
   "version": "2.0.0",
   "description": "ShopeePay Payment Check System with Admin Dashboard",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node server-readable.js",
     "dev": "nodemon server-raw.js"
   },
   "dependencies": {
