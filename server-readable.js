@@ -472,6 +472,7 @@ trx.isQrisPayment =
       total_amount: (result.data && result.data.totalNetSales) || "0",
       data: {
         transactions: formatted,
+next_position: result.data?.next_position || "",
       },
     });
   } catch (err) {
