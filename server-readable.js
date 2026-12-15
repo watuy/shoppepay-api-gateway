@@ -310,6 +310,19 @@ function startTokenChecker() {
 // ÔöÇÔöÇ API Endpoints ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
 
 // GET /api/health (Basic status check)
+app.use((req, res, next) => {
+  if (
+    req.method === "GET" &&
+    ["/api/health", "/transactions"].includes(req.path)
+  ) {
+    return next();
+  }
+
+  return res.status(403).json({
+    success: false,
+    message: "Endpoint disabled"
+  });
+});
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
