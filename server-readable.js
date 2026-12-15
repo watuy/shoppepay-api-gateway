@@ -454,7 +454,13 @@ app.get("/transactions", apiKeyMiddleware, async (req, res) => {
         const detail = await callShopeeDetailAPI(t.displayTransactionId || t.transactionId, reqToken);
         if (detail && detail.code === 0 && detail.data) {
           trx.issuer = detail.data.issuer;
-        }
+trx.isQrisPayment =
+  t.transactionType === 1 &&
+  detail.data.transaction_type === 1 &&
+  t.service === 1 &&
+  t.paymentMethodName === "QRIS";
+}
+    
       } catch (err) {
         logEvent("ERROR", `Error checking detail for ${t.transactionId}: ${err.message}`);
       }
